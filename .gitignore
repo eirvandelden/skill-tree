@@ -57,3 +57,6 @@ tmp/letter_opener/
 
 # Private seeds (local development only)
 /db/seeds_private.rb
+# RBS collection and generated signatures
+/.gem_rbs_collection/
+/sig/

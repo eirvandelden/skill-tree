@@ -1,50 +1,42 @@
-# Create admin user
-admin = User.find_or_create_by!(email: "etienne@localhost") do |user|
-  user.password = "Testtest1"
-  user.password_confirmation = "Testtest1"
-  user.role = :admin
-  user.locale = "nl"
-end
-puts "👑 Created admin user: etienne@localhost / Testtest1"
+# Sources: one wiki host per language.
+sources = {
+  "nl" => Source.find_or_create_by!(kind: "wikipedia", host: "nl.wikipedia.org", language: "nl"),
+  "en" => Source.find_or_create_by!(kind: "wikipedia", host: "en.wikipedia.org", language: "en")
+}
 
-# Create regular user
-user = User.find_or_create_by!(email: "user@localhost") do |user|
-  user.password = "Testtest1"
-  user.password_confirmation = "Testtest1"
-  user.role = :user
-  user.locale = "en"
-end
-puts "Created regular user: user@localhost / Testtest1"
+# Topics with the Wikipedia page of each language, paired by hand.
+topics = [
+  { emoji: "⛏️", nl: "Minecraft", en: "Minecraft", pages: { "nl" => "Minecraft", "en" => "Minecraft" } },
+  { emoji: "🍕", nl: "Pizza's", en: "Pizzas", pages: { "nl" => "Pizza", "en" => "Pizza" } },
+  { emoji: "🪐", nl: "Sterren en planeten", en: "Stars and planets",
+    pages: { "nl" => "Zonnestelsel", "en" => "Solar System" } },
+  { emoji: "⚡", nl: "Harry Potter", en: "Harry Potter",
+    pages: { "nl" => "Harry Potter (boekenreeks)", "en" => "Harry Potter" } },
+  { emoji: "🦫", nl: "Capibara's", en: "Capybaras", pages: { "nl" => "Capibara", "en" => "Capybara" } }
+]
 
-# Optional: Load private seeds (for local development, sensitive data)
-private_seeds = Rails.root.join("db", "seeds_private.rb")
-if File.exist?(private_seeds)
-  puts "Loading private seeds..."
-  load private_seeds
-end
-puts "👤 Created regular user: user@localhost / Testtest1"
-# Create admin user
-admin = User.find_or_create_by!(email: "etienne@localhost") do |user|
-  user.password = "Testtest1"
-  user.password_confirmation = "Testtest1"
-  user.role = :admin
-  user.locale = "nl"
-end
-puts "👑 Created admin user: etienne@localhost / Testtest1"
+topics.each.with_index(1) do |data, position|
+  topic = Topic.find_or_create_by!(name_nl: data[:nl]) do |record|
+    record.name_en = data[:en]
+    record.emoji = data[:emoji]
+    record.position = position
+  end
 
-# Create regular user
-user = User.find_or_create_by!(email: "user@localhost") do |user|
-  user.password = "Testtest1"
-  user.password_confirmation = "Testtest1"
-  user.role = :user
-  user.locale = "en"
+  references = data[:pages].to_h do |language, title|
+    [ language, Reference.find_or_create_by!(topic: topic, source: sources.fetch(language), page_title: title) ]
+  end
+  references["nl"].update!(counterpart: references["en"]) unless references["nl"].counterpart
 end
-puts "Created regular user: user@localhost / Testtest1"
 
-# Optional: Load private seeds (for local development, sensitive data)
-private_seeds = Rails.root.join("db", "seeds_private.rb")
-if File.exist?(private_seeds)
-  puts "Loading private seeds..."
-  load private_seeds
+if Rails.env.development?
+  { "admin@localhost" => :admin, "kid@localhost" => :user }.each do |email, role|
+    User.find_or_create_by!(email: email) do |user|
+      user.name = email.split("@").first.capitalize
+      user.password = "Testtest1"
+      user.role = role
+      user.locale = "nl"
+      user.level = 3
+      user.dyslexia_font = role == :user
+    end
+  end
 end
-puts "👤 Created regular user: user@localhost / Testtest1"

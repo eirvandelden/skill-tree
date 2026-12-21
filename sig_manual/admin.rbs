@@ -1,0 +1,3 @@
+# The Admin namespace is a directory (app/controllers/admin), not a file, so it has no inline signature.
+module Admin
+end

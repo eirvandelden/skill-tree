@@ -1,109 +1,30 @@
-# README
+# Skill Tree
 
-This README would normally document whatever steps are necessary to get the application up and running.
+A reading-practice web app for children. They choose an activity, an exercise type and a topic they like (Minecraft, pizza, stars and planets, Harry Potter, capybaras) and read one short text from Wikipedia, in Dutch or English. Accounts with the dyslexia setting on see the text in OpenDyslexic.
 
-Things you may want to cover:
+Parents (admins) import texts from Wikipedia, approve them with a reading level, and create child accounts.
 
-* Ruby version
+## Run it
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
-
-## Configuration
-
-## Configuration
-
-### Environment Variables
-
-Copy `.env.template` to `.env` and fill in your values:
-
-```bash
-cp .env.template .env
+```sh
+bin/setup
+bin/rails db:seed
+bin/dev
 ```
 
-### Rails Extensions
+Open <http://localhost:3000>. Create the first administrator at `/first_run`, then import and approve texts under the admin screens (`Bronnen`, `Teksten`).
 
-Add framework-level customizations to `lib/rails_ext/`:
+## Test it
 
-```ruby
-# lib/rails_ext/my_extension.rb
-ActiveSupport::Inflector.inflections(:en) do |inflect|
-  inflect.plural 'media', 'media'
-end
+```sh
+bin/rails test
+bundle exec rubocop
 ```
 
-Files are auto-loaded by `config/initializers/rails_extensions.rb`.
+## Text licence
 
-### Data Migrations
+Texts are excerpts from Wikipedia, shown under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with a link to the source article. The font OpenDyslexic is licensed under the SIL Open Font License (`app/assets/fonts/OFL.txt`).
 
-Use data migrations for data changes (separate from schema):
+## Licence
 
-```bash
-rails generate data_migration AddInitialCategories
-```
-
-Run with: `rails data:migrate`
-
-### Timezone Support
-
-Users can set their timezone in preferences. The app automatically uses their timezone:
-
-```ruby
-@user.timezone       # => "America/New_York"
-@user.time_zone     # => ActiveSupport::TimeZone object
-Time.current         # Uses user's timezone in controllers
-```
-
-### Private Seeds
-
-For local-only seed data, create `db/seeds_private.rb`:
-
-```ruby
-# db/seeds_private.rb (gitignored)
-User.create!(email: "local@example.com", password: "secure")
-```
-
-Reference: `db/seeds_private.rb.example`
-
-### SQLite
-
-`config/database.yml` tunes SQLite for concurrent access in every environment:
-- `journal_mode: wal` lets readers and a writer proceed at the same time instead of blocking each other.
-- `timeout` uses sqlite3's Ruby-side busy handler for lock waits; `busy_timeout` is not also set as a pragma, because that would replace the handler.
-- `test` relaxes durability (`synchronous: "OFF"`, no WAL auto-checkpointing) and raises the timeout, since tests run multi-threaded (see Parallel Testing above) against one shared file and don't need crash durability.
-- `production` splits `primary`/`cache`/`queue`/`cable` into separate database files under `storage/db/` so Solid Queue/Cache/Cable don't contend with application writes on the same file.
-
-When writing a background job that iterates and writes to the same table, prefer plucking IDs over `find_each`:
-
-```ruby
-# Avoid: find_each keeps a read cursor open while writing, holding up other writers
-Vehicle.where(stale: true).find_each { |v| v.update!(checked_at: Time.current) }
-
-# Prefer: pluck IDs to close the cursor immediately, then write in small batches
-Vehicle.where(stale: true).pluck(:id).each_slice(50) do |batch_ids|
-  Vehicle.where(id: batch_ids).each { |v| v.update!(checked_at: Time.current) }
-end
-```
-
-### Security
-
-**Content Security Policy**: Configured in `config/initializers/content_security_policy.rb`
-- Report-only mode by default (safe for development)
-- Adjust policies as needed for your assets
-
-**Permissions Policy**: Configured in `config/initializers/permissions_policy.rb`
-- Disables camera, microphone, geolocation, etc.
-- Allows fullscreen for same-origin
+[O'Saasy](LICENSE.md).
