@@ -1,0 +1,29 @@
+<h1><%= t(".title") %></h1>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= t(".topic") %></th>
+      <th><%= t(".language") %></th>
+      <th><%= t(".page") %></th>
+      <th><%= t(".status") %></th>
+      <th><%= t(".actions") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @references.each do |reference| %>
+      <tr>
+        <td><%= reference.topic.emoji %> <%= reference.topic.name_nl %></td>
+        <td><%= reference.language %></td>
+        <td><%= reference.page_title %></td>
+        <td>
+          <%= reference.import_status %>
+          <% if reference.import_error.present? %>
+            <strong role="alert"><%= reference.import_error %></strong>
+          <% end %>
+        </td>
+        <td><%= button_to t(".import"), import_admin_reference_path(reference) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

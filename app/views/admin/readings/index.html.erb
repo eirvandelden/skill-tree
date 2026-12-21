@@ -1,0 +1,22 @@
+<h1><%= t(".title") %></h1>
+
+<table>
+  <thead>
+    <tr>
+      <th><%= t(".kid") %></th>
+      <th><%= t(".passage") %></th>
+      <th><%= t(".completed_at") %></th>
+      <th><%= t(".archived") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @readings.each do |reading| %>
+      <tr>
+        <td><%= reading.user.name %></td>
+        <td><%= reading.passage.title %> (<%= reading.passage.position %>)</td>
+        <td><%= l(reading.completed_at, format: :short) %></td>
+        <td><%= reading.archived_at ? "✔" : "" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,9 @@
+<h1><%= t(".title") %></h1>
+
+<section class="tiles">
+  <%= button_to t(@user.dyslexia_font? ? ".font_on" : ".font_off"), accessibility_path,
+        method: :patch, params: { user: { dyslexia_font: !@user.dyslexia_font? } }, class: "tile",
+        form_class: "tile", "aria-pressed": @user.dyslexia_font? %>
+</section>
+
+<p><%= link_to t("shared.back"), root_path %></p>

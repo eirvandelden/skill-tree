@@ -13,6 +13,8 @@
 /* appkit's login layout styling */
 @import url("appkit/login.css");
 
+@import url("skill_tree.css");
+
 /*
  * Add your local CSS customizations below
  * Use CSS custom properties to override MVPA.css defaults:

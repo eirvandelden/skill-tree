@@ -5,6 +5,7 @@ locales: [en, nl, it]
 data:
   read:
     - config/locales/%{locale}.yml
+    - config/locales/skill_tree.%{locale}.yml
 
   write:
     - ['{.:}', 'config/locales/%{locale}.yml']

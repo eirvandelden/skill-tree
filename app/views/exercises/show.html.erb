@@ -1,0 +1,13 @@
+<h1><%= t(".title") %></h1>
+
+<% if @topics.any? %>
+  <section class="tiles">
+    <% @topics.each do |topic| %>
+      <%= link_to "#{topic.emoji} #{topic.name(Current.user.reading_language)}", topic_path(topic), class: "tile" %>
+    <% end %>
+  </section>
+<% else %>
+  <p><%= t(".no_topics") %></p>
+<% end %>
+
+<p><%= link_to t("shared.back"), activity_path("reading") %></p>

@@ -20,6 +20,15 @@
     <label for="user_role"><%= t(".role") %></label>
     <%= form.select :role, User.roles.keys.map { |r| [r, r] }, {}, required: true %>
 
+    <label for="user_level"><%= t(".level") %></label>
+    <%= form.select :level, Passage::Level::RANGE.to_a %>
+
+    <label for="user_reading_language"><%= t(".reading_language") %></label>
+    <%= form.select :reading_language, User::READING_LANGUAGES %>
+
+    <label for="user_dyslexia_font"><%= t(".dyslexia_font") %></label>
+    <%= form.check_box :dyslexia_font %>
+
     <label for="user_password"><%= t(".password") %></label>
     <%= form.password_field :password, required: user.new_record? %>
 

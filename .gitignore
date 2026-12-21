@@ -39,6 +39,7 @@
 !/storage/db/.gitkeep
 /storage/db/*.sqlite3
 /storage/db/*.sqlite3-*
+/storage/db/*.sqlite3_*
 
 # Environment variables
 .env

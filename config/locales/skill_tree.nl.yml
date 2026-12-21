@@ -1,0 +1,92 @@
+nl:
+  shared:
+    back: "⬅️ Terug"
+  home:
+    index:
+      welcome: "👋 Hoi!"
+      reading: "📖 Lezen"
+      accessibility: "🔤 Toegankelijkheid"
+  activities:
+    show:
+      title: "📖 Lezen"
+      read_text: "📄 Tekst lezen"
+  exercises:
+    show:
+      title: "📄 Kies een onderwerp"
+      no_topics: "Nog geen onderwerpen"
+  topics:
+    show:
+      no_texts: "Nog geen teksten"
+  passages:
+    show:
+      avi: "AVI: %{label}"
+      source: "Bron"
+      excerpt_note: "Ingekorte tekst (uittreksel) van Wikipedia"
+      done: "✅ Klaar"
+      next: "➡️ Volgende"
+      hide: "🚫 Niet meer weergeven"
+      switch_language: "Wissel van taal"
+  accessibilities:
+    edit:
+      title: "🔤 Toegankelijkheid"
+      font_on: "🔤 OpenDyslexic: aan"
+      font_off: "🔤 OpenDyslexic: uit"
+  activerecord:
+    errors:
+      models:
+        reference:
+          attributes:
+            counterpart:
+              same_language: "must be in the other language"
+              taken: "is already paired"
+  admin:
+    nav:
+      references: "📚 Bronnen"
+      passages: "📝 Teksten"
+      readings: "📖 Gelezen"
+      hidings: "🚫 Verborgen"
+    users:
+      form:
+        level: "Niveau"
+        reading_language: "Leestaal"
+        dyslexia_font: "🔤 OpenDyslexic"
+    references:
+      index:
+        title: "📚 Bronnen"
+        topic: "Onderwerp"
+        language: "Taal"
+        page: "Pagina"
+        status: "Status"
+        actions: "Acties"
+        import: "Importeren"
+      import:
+        started: "Import gestart"
+    passages:
+      index:
+        title: "📝 Teksten"
+        level: "Niveau %{level}"
+        level_label: "Niveau"
+        approve: "✅ Goedkeuren"
+        reject: "❌ Afkeuren"
+        statuses:
+          draft: "Concept"
+          approved: "Goedgekeurd"
+          rejected: "Afgekeurd"
+      approve:
+        success: "Opgeslagen"
+      reject:
+        success: "Opgeslagen"
+    readings:
+      index:
+        title: "📖 Gelezen teksten"
+        kid: "Kind"
+        passage: "Tekst"
+        completed_at: "Klaar op"
+        archived: "Gearchiveerd"
+    hidings:
+      index:
+        title: "🚫 Verborgen teksten"
+        none: "Geen verborgen teksten"
+        restore: "↩️ Herstel"
+      destroy:
+        success: "Teksten hersteld"

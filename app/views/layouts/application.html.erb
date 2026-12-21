@@ -11,10 +11,11 @@
 
     <%= render "appkit/shared/pwa_meta" %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "dyslexic", "data-turbo-track": "reload" if Current.user&.dyslexia_font? %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="<%= "dyslexic" if Current.user&.dyslexia_font? %>">
     <%= render "appkit/shared/skip_link" %>
     <header>
       <nav>

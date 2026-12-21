@@ -12,12 +12,13 @@ class Admin::UsersController < Admin::BaseController
 
   #: () -> void
   def new
-    @user = User.new
+    @user = User.new(dyslexia_font: true)
   end
 
   #: () -> void
   def create
     @user = User.new(user_params)
+    @user.dyslexia_font = @user.kid? unless params[:user].key?(:dyslexia_font)
 
     if @user.save
       redirect_to admin_user_path(@user), notice: t(".success")
@@ -56,6 +57,8 @@ class Admin::UsersController < Admin::BaseController
   end
 
   def user_params
-    params.require(:user).permit(:name, :email, :role, :password, :password_confirmation)
+    params.require(:user).permit(
+      :name, :email, :role, :password, :password_confirmation, :level, :reading_language, :dyslexia_font
+    )
   end
 end

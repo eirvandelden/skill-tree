@@ -3,10 +3,33 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#index"
-    resources :users
+    resources :users do
+      resource :hidings, only: :destroy
+    end
+    resources :references, only: :index do
+      member { post :import }
+    end
+    resources :passages, only: :index do
+      member do
+        patch :approve
+        patch :reject
+      end
+    end
+    resources :readings, only: :index
+    resources :hidings, only: :index
     resources :dashboard, only: [ :index ]
   end
+
   root "home#index"
+  resource :accessibility, only: %i[edit update]
+  resources :activities, only: :show
+  resources :exercises, only: :show
+  resources :topics, only: :show
+  resources :passages, only: :show do
+    member { get :next }
+    resources :readings, only: :create
+    resource :hiding, only: :create, controller: "hidings"
+  end
   mount Faultline::Engine, at: "/faultline"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

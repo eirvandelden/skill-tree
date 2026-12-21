@@ -1,13 +1,9 @@
 <h1><%= t(".welcome") %></h1>
 
-<% if signed_in? %>
-  <p><%= t(".signed_in_as", email: Current.user.email, role: Current.user.role) %></p>
-
+<section class="tiles">
+  <%= link_to t(".reading"), activity_path("reading"), class: "tile" %>
+  <%= link_to t(".accessibility"), edit_accessibility_path, class: "tile" %>
   <% if Current.user.admin? %>
-    <p><%= link_to t(".admin_panel"), admin_root_path %></p>
+    <%= link_to t(".admin_panel"), admin_root_path, class: "tile" %>
   <% end %>
-
-  <%= button_to t("sessions.sign_out"), session_path, method: :delete %>
-<% else %>
-  <p><%= link_to t("sessions.sign_in"), new_session_path %></p>
-<% end %>
+</section>
