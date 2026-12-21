@@ -37,21 +37,24 @@ class Reference < ApplicationRecord
   private
 
   def counterpart_in_other_language
-    return unless counterpart
+    other = counterpart
+    return unless other
 
-    errors.add(:counterpart, :same_language) if counterpart.language == language
+    errors.add(:counterpart, :same_language) if other.language == language
   end
 
   def counterpart_points_back
-    return unless counterpart
+    other = counterpart
+    return unless other
 
-    taken = counterpart.counterpart_id.present? && counterpart.counterpart_id != id
+    taken = other.counterpart_id.present? && other.counterpart_id != id
     errors.add(:counterpart, :taken) if taken
   end
 
   def link_counterpart
-    return unless counterpart && counterpart.counterpart_id != id
+    other = counterpart
+    return unless other && other.counterpart_id != id
 
-    counterpart.update_columns(counterpart_id: id)
+    other.update_columns(counterpart_id: id)
   end
 end

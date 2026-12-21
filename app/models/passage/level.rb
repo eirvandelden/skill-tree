@@ -6,7 +6,7 @@ module Passage::Level
   #: (String) -> Integer
   def self.suggest(text)
     sentences = text.split(/(?<=[.!?])\s+/).reject(&:blank?)
-    words = text.scan(/\p{L}+/)
+    words = text.scan(/\p{L}+/) #: Array[String]
     return RANGE.min if words.empty?
 
     raw = ((average_word_length(words) - 3.5) * 1.5) + ((words.size / sentences.size.to_f) - 5) * 0.25

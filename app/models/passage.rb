@@ -16,7 +16,7 @@ class Passage < ApplicationRecord
   scope :approved, -> { where(status: "approved") }
 
   # Approved passages in the kid's reading language, within their level, not hidden by them.
-  #: (User, Topic?) -> ActiveRecord::Relation
+  #: (User, ?Topic?) -> ActiveRecord::Relation
   def self.eligible_for(user, topic = nil)
     scope = approved.joins(reference: :source)
       .where(sources: { language: user.reading_language })
@@ -26,7 +26,7 @@ class Passage < ApplicationRecord
   end
 
   # A random unread eligible passage, else another eligible one, else nil.
-  #: (User, Topic, except: Passage?) -> Passage?
+  #: (User, Topic, ?except: Passage?) -> Passage?
   def self.next_for(user, topic, except: nil)
     scope = eligible_for(user, topic)
     scope = scope.where.not(id: except.id) if except
