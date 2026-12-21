@@ -104,6 +104,17 @@ class PassageTest < ActiveSupport::TestCase
     assert_nil passages(:pizza_nl_two).counterpart
   end
 
+  test "source_url must be an https address" do
+    passage = passages(:pizza_nl_one)
+    passage.source_url = "javascript:alert(1)"
+
+    assert_not passage.valid?
+  end
+
+  test "source_href returns the article address" do
+    assert_equal "https://nl.wikipedia.org/wiki/Pizza", passages(:pizza_nl_one).source_href
+  end
+
   test "avi_label is nil for English" do
     assert_nil passages(:pizza_en_one).avi_label
     assert_equal "E3", passages(:pizza_nl_one).avi_label

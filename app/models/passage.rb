@@ -7,7 +7,7 @@ class Passage < ApplicationRecord
 
   validates :title, presence: true
   validates :body, presence: true
-  validates :source_url, presence: true
+  validates :source_url, presence: true, format: { with: %r{\Ahttps://[^\s]+\z} }
   validates :position, presence: true, uniqueness: { scope: :reference_id }
   validates :level, inclusion: { in: Level::RANGE }
   validates :status, inclusion: { in: STATUSES }
@@ -57,6 +57,12 @@ class Passage < ApplicationRecord
   #: () -> String?
   def avi_label
     Level.avi_label(level) if language == "nl"
+  end
+
+  # The article link, parsed so only an https address can reach a link.
+  #: () -> String
+  def source_href
+    URI.parse(source_url).to_s
   end
 
   #: () -> String

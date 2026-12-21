@@ -18,6 +18,7 @@ class Admin::UsersController < Admin::BaseController
   #: () -> void
   def create
     @user = User.new(user_params)
+    @user.role = requested_role
     @user.dyslexia_font = @user.kid? unless params[:user].key?(:dyslexia_font)
 
     if @user.save
@@ -33,6 +34,7 @@ class Admin::UsersController < Admin::BaseController
 
   #: () -> void
   def update
+    @user.role = requested_role
     if @user.update(user_params)
       redirect_to admin_user_path(@user), notice: t(".success")
     else
@@ -58,7 +60,13 @@ class Admin::UsersController < Admin::BaseController
 
   def user_params
     params.require(:user).permit(
-      :name, :email, :role, :password, :password_confirmation, :level, :reading_language, :dyslexia_font
+      :name, :email, :password, :password_confirmation, :level, :reading_language, :dyslexia_font
     )
+  end
+
+  # The role is assigned apart from the other attributes, from the known roles only.
+  def requested_role
+    role = params.dig(:user, :role)
+    User.roles.key?(role) ? role : @user.role
   end
 end

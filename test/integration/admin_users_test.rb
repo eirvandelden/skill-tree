@@ -32,6 +32,18 @@ class AdminUsersTest < ActionDispatch::IntegrationTest
     assert_not users(:kid).reload.dyslexia_font?
   end
 
+  test "administrator promotes a kid to administrator" do
+    patch admin_user_path(users(:kid)), params: { user: { role: "admin" } }
+
+    assert_predicate users(:kid).reload, :admin?
+  end
+
+  test "an unknown role is ignored" do
+    patch admin_user_path(users(:kid)), params: { user: { role: "root", name: "Renamed" } }
+
+    assert_equal [ "user", "Renamed" ], users(:kid).reload.values_at(:role, :name)
+  end
+
   test "new kid form starts with the font on" do
     get new_admin_user_path
 

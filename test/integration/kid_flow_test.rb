@@ -18,6 +18,15 @@ class KidFlowTest < ActionDispatch::IntegrationTest
     assert_select "a.tile", text: "🍕 Pizza's"
   end
 
+  test "unknown activity and exercise return not found" do
+    get activity_path("maths")
+
+    assert_response :not_found
+    get exercise_path("cards")
+
+    assert_response :not_found
+  end
+
   test "kid reads an approved passage in their reading language" do
     get topic_path(topics(:pizza))
     follow_redirect!
