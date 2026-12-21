@@ -1,0 +1,9 @@
+wikipedia_nl:
+  kind: wikipedia
+  host: nl.wikipedia.org
+  language: nl
+
+wikipedia_en:
+  kind: wikipedia
+  host: en.wikipedia.org
+  language: en

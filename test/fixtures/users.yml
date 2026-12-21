@@ -11,3 +11,23 @@ admin:
   password_digest: <%= BCrypt::Password.create("password") %>
   role: admin
   last_login_at: <%= 1.hour.ago %>
+
+kid:
+  name: Kid One
+  email: kid@example.com
+  password_digest: <%= BCrypt::Password.create("password") %>
+  role: user
+  level: 3
+  reading_language: nl
+  dyslexia_font: true
+  locale: nl
+
+other_kid:
+  name: Kid Two
+  email: other_kid@example.com
+  password_digest: <%= BCrypt::Password.create("password") %>
+  role: user
+  level: 3
+  reading_language: nl
+  dyslexia_font: false
+  locale: nl

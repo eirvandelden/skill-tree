@@ -1,0 +1,79 @@
+class Passage < ApplicationRecord
+  STATUSES = %w[draft approved rejected].freeze
+
+  belongs_to :reference
+  has_many :readings, dependent: :destroy
+  has_many :hidings, dependent: :destroy
+
+  validates :title, presence: true
+  validates :body, presence: true
+  validates :source_url, presence: true
+  validates :position, presence: true, uniqueness: { scope: :reference_id }
+  validates :level, inclusion: { in: Level::RANGE }
+  validates :status, inclusion: { in: STATUSES }
+
+  # Only approved passages ever reach a kid.
+  scope :approved, -> { where(status: "approved") }
+
+  # Approved passages in the kid's reading language, within their level, not hidden by them.
+  #: (User, Topic?) -> ActiveRecord::Relation
+  def self.eligible_for(user, topic = nil)
+    scope = approved.joins(reference: :source)
+      .where(sources: { language: user.reading_language })
+      .where(level: ..user.level)
+      .where.not(id: Hiding.where(user_id: user.id).select(:passage_id))
+    topic ? scope.where(references: { topic_id: topic.id }) : scope
+  end
+
+  # A random unread eligible passage, else another eligible one, else nil.
+  #: (User, Topic, except: Passage?) -> Passage?
+  def self.next_for(user, topic, except: nil)
+    scope = eligible_for(user, topic)
+    scope = scope.where.not(id: except.id) if except
+    scope.order(Arel.sql("#{unread_first(user)}, RANDOM()")).first
+  end
+
+  #: (User) -> void
+  def hide_for(user)
+    [ self, *counterparts ].each { |passage| Hiding.find_or_create_by!(user: user, passage: passage) }
+  end
+
+  #: (level: Integer) -> void
+  def approve!(level:)
+    update!(status: "approved", level: level)
+  end
+
+  #: () -> void
+  def reject!
+    update!(status: "rejected")
+  end
+
+  # The approved passage at the same position in the paired reference.
+  #: () -> Passage?
+  def counterpart
+    Passage.approved.find_by(reference_id: reference.counterpart_id, position: position)
+  end
+
+  #: () -> String?
+  def avi_label
+    Level.avi_label(level) if language == "nl"
+  end
+
+  #: () -> String
+  def language
+    reference.language
+  end
+
+  #: (User) -> String
+  def self.unread_first(user)
+    done = Reading.unarchived.where(user_id: user.id).select(:passage_id).to_sql
+    "CASE WHEN passages.id IN (#{done}) THEN 1 ELSE 0 END"
+  end
+  private_class_method :unread_first
+
+  private
+
+  def counterparts
+    Passage.where(reference_id: reference.counterpart_id, position: position)
+  end
+end
