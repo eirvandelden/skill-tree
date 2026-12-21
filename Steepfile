@@ -9,5 +9,6 @@ target :app do
   signature "sig"
   signature "sig_manual"
   signature appkit_sig.relative_path_from(Pathname.pwd).to_s
+  library "net-http", "uri"
   check "app", "lib", inline: true
 end
