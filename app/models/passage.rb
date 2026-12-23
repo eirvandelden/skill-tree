@@ -81,6 +81,11 @@ class Passage < ApplicationRecord
     URI.parse(source_url).to_s
   end
 
+  #: () -> Topic
+  def topic
+    reference.topic
+  end
+
   #: () -> String
   def language
     reference.language

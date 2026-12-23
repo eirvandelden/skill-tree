@@ -12,7 +12,7 @@ class Reading < ApplicationRecord
   def self.complete!(user:, passage:)
     transaction do
       create!(user: user, passage: passage, completed_at: Time.current).tap do
-        archive_topic(user, passage.reference.topic) if finished?(user, passage.reference.topic)
+        archive_topic(user, passage.topic) if finished?(user, passage.topic)
       end
     end
   end

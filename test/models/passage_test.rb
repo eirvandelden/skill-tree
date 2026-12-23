@@ -6,6 +6,10 @@ class PassageTest < ActiveSupport::TestCase
     @pizza = topics(:pizza)
   end
 
+  test "topic comes from the reference" do
+    assert_equal @pizza, passages(:pizza_nl_one).topic
+  end
+
   test "approved excludes drafts and rejected" do
     approved = Passage.approved
 

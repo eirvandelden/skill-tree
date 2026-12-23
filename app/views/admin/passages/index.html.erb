@@ -8,7 +8,7 @@
 
 <% @passages.each do |passage| %>
   <article>
-    <h2><%= passage.reference.topic.emoji %> <%= passage.title %> (<%= passage.language %>, <%= passage.position %>)</h2>
+    <h2><%= passage.topic.emoji %> <%= passage.title %> (<%= passage.language %>, <%= passage.position %>)</h2>
     <p><%= passage.body %></p>
     <p><%= t(".level", level: passage.level) %> <%= passage.avi_label %></p>
     <%= form_with url: approve_admin_passage_path(passage), method: :patch, scope: :passage do |form| %>
