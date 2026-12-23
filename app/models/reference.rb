@@ -31,7 +31,9 @@ class Reference < ApplicationRecord
     source.import(self)
     update!(import_status: "done", import_error: nil)
   rescue Source::Wikipedia::ImportError => error
-    update!(import_status: "failed", import_error: error.message)
+    fail_import(error.message)
+  rescue ActiveRecord::RecordInvalid => error
+    fail_import("Import failed: #{error.message}")
   end
 
   private
@@ -56,5 +58,10 @@ class Reference < ApplicationRecord
     return unless other && other.counterpart_id != id
 
     other.update_columns(counterpart_id: id)
+  end
+
+  #: (String) -> void
+  def fail_import(message)
+    update!(import_status: "failed", import_error: message)
   end
 end

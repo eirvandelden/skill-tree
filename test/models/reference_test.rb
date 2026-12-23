@@ -53,4 +53,14 @@ class ReferenceTest < ActiveSupport::TestCase
     assert_equal "failed", reference.reload.import_status
     assert_match(/Import failed/, reference.import_error)
   end
+
+  test "a database error while storing drafts ends the import as failed" do
+    reference = references(:capybara_nl)
+    reference.update!(import_status: "importing")
+    reference.source.define_singleton_method(:import) { |_| raise ActiveRecord::RecordInvalid, Passage.new }
+    reference.run_import
+
+    assert_equal "failed", reference.reload.import_status
+    assert_match(/Import failed/, reference.import_error)
+  end
 end
