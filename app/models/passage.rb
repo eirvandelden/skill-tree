@@ -56,8 +56,8 @@ class Passage < ApplicationRecord
 
   #: (User) -> bool
   def readable_by?(user)
-    eligible = Passage.eligible_for(user)
-    [ self, counterpart ].compact.any? { |passage| eligible.exists?(passage.id) }
+    ids = [ self, counterpart ].compact.map(&:id)
+    Passage.eligible_for(user).where(id: ids).exists?
   end
 
   #: (User) -> void
