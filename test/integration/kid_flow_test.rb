@@ -84,7 +84,6 @@ class KidFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "hidden last passage shows nog geen teksten" do
-    passages(:pizza_nl_one).hide_for(@kid)
     passages(:pizza_nl_two).hide_for(@kid)
     post passage_hiding_path(passages(:pizza_nl_one))
     follow_redirect!
