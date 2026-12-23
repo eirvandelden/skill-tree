@@ -8,6 +8,13 @@ class Source::Wikipedia
   USER_AGENT = "SkillTree/1.0 (family reading practice; https://github.com/eirvandelden/skill-tree)".freeze
   MIN_SENTENCES = 4
   MAX_SENTENCES = 8
+  OPEN_TIMEOUT = 5
+  READ_TIMEOUT = 10
+  # Failures of the network or of an unexpected answer; all end the import as failed.
+  FAILURES = [
+    SocketError, SystemCallError, IOError, Timeout::Error, OpenSSL::SSL::SSLError,
+    Net::ProtocolError, Net::HTTPBadResponse, JSON::ParserError, KeyError, TypeError
+  ].freeze
 
   #: (Source, ?fetcher: ^(URI::Generic) -> String) -> void
   def initialize(source, fetcher: method(:http_get))
@@ -19,11 +26,9 @@ class Source::Wikipedia
   #: (Reference) -> void
   def import(reference)
     page = fetch_page(reference.page_title)
-    chunks = chunk(sentences(page.fetch("extract")))
-    Passage.transaction do
-      reference.passages.where(status: "draft").destroy_all
-      chunks.each.with_index(1) { |text, position| store(reference, page, text, position) }
-    end
+    replace_drafts(reference, page, chunk(sentences(page.fetch("extract"))))
+  rescue *FAILURES => error
+    raise ImportError, "Import failed: #{error.message}"
   end
 
   private
@@ -45,24 +50,11 @@ class Source::Wikipedia
     URI::HTTPS.build(host: @source.host, path: "/w/api.php", query: URI.encode_www_form(query))
   end
 
-  # Even groups: the count that keeps every group at 4 to 8 sentences.
-  def chunk(list)
-    return [ list.join(" ") ] if list.size < MIN_SENTENCES
-
-    groups = (list.size / MAX_SENTENCES.to_f).ceil
-    list.each_slice((list.size / groups.to_f).ceil).map { |slice| slice.join(" ") }
-  end
-
-  def http_get(uri)
-    request = Net::HTTP::Get.new(uri, "User-Agent" => USER_AGENT)
-    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(request) }
-    raise ImportError, "Wikipedia answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
-
-    response.body
-  end
-
-  def sentences(extract)
-    extract.squish.split(/(?<=[.!?])\s+/)
+  def replace_drafts(reference, page, chunks)
+    Passage.transaction do
+      reference.passages.where(status: "draft").destroy_all
+      chunks.each.with_index(1) { |text, position| store(reference, page, text, position) }
+    end
   end
 
   def store(reference, page, text, position)
@@ -73,5 +65,26 @@ class Source::Wikipedia
       source_url: "https://#{@source.host}/wiki/#{ERB::Util.url_encode(page['title'].tr(' ', '_'))}",
       level: Passage::Level.suggest(text)
     )
+  end
+
+  # Even groups: the count that keeps every group at 4 to 8 sentences.
+  def chunk(list)
+    return [ list.join(" ") ] if list.size < MIN_SENTENCES
+
+    groups = (list.size / MAX_SENTENCES.to_f).ceil
+    list.each_slice((list.size / groups.to_f).ceil).map { |slice| slice.join(" ") }
+  end
+
+  def http_get(uri)
+    request = Net::HTTP::Get.new(uri, "User-Agent" => USER_AGENT)
+    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: OPEN_TIMEOUT,
+                                                   read_timeout: READ_TIMEOUT) { |http| http.request(request) }
+    raise ImportError, "Wikipedia answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+    response.body
+  end
+
+  def sentences(extract)
+    extract.squish.split(/(?<=[.!?])\s+/)
   end
 end

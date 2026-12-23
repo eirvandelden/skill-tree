@@ -2,6 +2,8 @@ require "test_helper"
 
 class ReferenceTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
+  include HttpTestHelper
+
   test "counterpart must be the other language" do
     reference = references(:capybara_nl)
     reference.counterpart = references(:pizza_nl)
@@ -41,5 +43,14 @@ class ReferenceTest < ActiveSupport::TestCase
 
     assert_equal "failed", reference.import_status
     assert_equal "boom", reference.import_error
+  end
+
+  test "a network failure ends the import as failed with a readable error" do
+    reference = references(:capybara_nl)
+    reference.update!(import_status: "importing")
+    with_http_start(->(*, **) { raise Net::ReadTimeout }) { reference.run_import }
+
+    assert_equal "failed", reference.reload.import_status
+    assert_match(/Import failed/, reference.import_error)
   end
 end

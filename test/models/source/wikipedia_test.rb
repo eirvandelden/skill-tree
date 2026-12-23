@@ -1,6 +1,8 @@
 require "test_helper"
 
 class Source::WikipediaTest < ActiveSupport::TestCase
+  include HttpTestHelper
+
   setup do
     @requested = []
   end
@@ -72,6 +74,34 @@ class Source::WikipediaTest < ActiveSupport::TestCase
     assert_match(/Disambiguation/, error.message)
   end
 
+  test "a network failure becomes an import error" do
+    [ SocketError, Net::OpenTimeout, Net::ReadTimeout, Errno::ECONNREFUSED, OpenSSL::SSL::SSLError ].each do |failure|
+      error = assert_raises(Source::Wikipedia::ImportError, failure.name) { import_with { raise failure } }
+
+      assert_match(/Import failed/, error.message)
+    end
+  end
+
+  test "an answer that is not JSON becomes an import error" do
+    assert_raises(Source::Wikipedia::ImportError) { import_with { "<html>Gateway timeout</html>" } }
+  end
+
+  test "an answer with an unexpected shape becomes an import error" do
+    assert_raises(Source::Wikipedia::ImportError) { import_with { { query: { pages: { a: 1 } } }.to_json } }
+  end
+
+  test "the http request sets open and read timeouts" do
+    options = nil
+
+    with_http_start(->(*, **kwargs) { options = kwargs and raise SocketError }) do
+      assert_raises(Source::Wikipedia::ImportError) do
+        Source::Wikipedia.new(sources(:wikipedia_nl)).import(references(:capybara_nl))
+      end
+    end
+
+    assert_equal [ true, 5, 10 ], options.values_at(:use_ssl, :open_timeout, :read_timeout)
+  end
+
   test "re-import replaces drafts only" do
     reference = references(:pizza_nl)
     approved = passages(:pizza_nl_one)
@@ -89,6 +119,11 @@ class Source::WikipediaTest < ActiveSupport::TestCase
 
   def import_fixture(reference, name)
     run_import(reference, file_fixture("#{name}.json").read)
+  end
+
+  def import_with(&fetcher)
+    Source::Wikipedia.new(references(:capybara_nl).source, fetcher: ->(_uri) { fetcher.call })
+      .import(references(:capybara_nl))
   end
 
   def import_text(reference, text)
