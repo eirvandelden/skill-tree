@@ -38,6 +38,20 @@ class AdminUsersTest < ActionDispatch::IntegrationTest
     assert_predicate users(:kid).reload, :admin?
   end
 
+  test "an administrator cannot demote their own account" do
+    patch admin_user_path(users(:admin)), params: { user: { role: "user", name: "Renamed" } }
+
+    assert_redirected_to edit_admin_user_path(users(:admin))
+    assert_equal I18n.t("admin.users.update.cannot_demote_self", locale: users(:admin).locale), flash[:alert]
+    assert_equal [ "admin", "Admin User" ], users(:admin).reload.values_at(:role, :name)
+  end
+
+  test "an administrator can still edit their own account without changing the role" do
+    patch admin_user_path(users(:admin)), params: { user: { role: "admin", name: "Renamed" } }
+
+    assert_equal [ "admin", "Renamed" ], users(:admin).reload.values_at(:role, :name)
+  end
+
   test "an unknown role is ignored" do
     patch admin_user_path(users(:kid)), params: { user: { role: "root", name: "Renamed" } }
 

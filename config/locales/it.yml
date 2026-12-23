@@ -79,6 +79,7 @@ it:
         submit: "Aggiorna utente"
       update:
         success: "✅ Utente aggiornato"
+        cannot_demote_self: "⚠️ Non puoi cambiare il tuo ruolo"
       destroy:
         success: "✅ Utente eliminato"
         cannot_delete_self: "⚠️ Non puoi eliminare te stesso"

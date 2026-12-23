@@ -34,6 +34,8 @@ class Admin::UsersController < Admin::BaseController
 
   #: () -> void
   def update
+    return redirect_to edit_admin_user_path(@user), alert: t(".cannot_demote_self") if demoting_self?
+
     @user.role = requested_role
     if @user.update(user_params)
       redirect_to admin_user_path(@user), notice: t(".success")
@@ -68,5 +70,9 @@ class Admin::UsersController < Admin::BaseController
   def requested_role
     role = params.dig(:user, :role)
     User.roles.key?(role) ? role : @user.role
+  end
+
+  def demoting_self?
+    @user == Current.user && requested_role != @user.role
   end
 end

@@ -79,6 +79,7 @@ en:
         submit: "Update User"
       update:
         success: "✅ User updated successfully"
+        cannot_demote_self: "⚠️ You cannot change your own role"
       destroy:
         success: "✅ User deleted successfully"
         cannot_delete_self: "⚠️ You cannot delete yourself"
