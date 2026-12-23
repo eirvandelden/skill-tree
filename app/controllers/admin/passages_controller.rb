@@ -11,6 +11,8 @@ class Admin::PassagesController < Admin::BaseController
   def approve
     @passage.approve!(level: params.require(:passage).fetch(:level).to_i)
     redirect_to admin_passages_path, notice: t(".success")
+  rescue ActiveRecord::RecordInvalid => error
+    redirect_to admin_passages_path, alert: error.record.errors.full_messages.to_sentence
   end
 
   #: () -> void

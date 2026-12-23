@@ -17,6 +17,18 @@ class AdminPassagesTest < ActionDispatch::IntegrationTest
     assert_includes Passage.eligible_for(users(:kid), topics(:pizza)), draft.reload
   end
 
+  test "approving with a level outside 1 to 8 shows an error and changes nothing" do
+    sign_in_as(users(:admin))
+
+    [ 0, 9 ].each do |level|
+      patch approve_admin_passage_path(passages(:pizza_nl_draft)), params: { passage: { level: level } }
+
+      assert_redirected_to admin_passages_path
+      assert_not_empty flash[:alert]
+      assert_equal "draft", passages(:pizza_nl_draft).reload.status
+    end
+  end
+
   test "rejecting hides a passage" do
     sign_in_as(users(:admin))
     patch reject_admin_passage_path(passages(:pizza_nl_draft))
