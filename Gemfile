@@ -63,6 +63,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "cuprite"
 end
 gem "bcrypt"
 gem "mvpa-css", github: "eirvandelden/mvpa.css", tag: "7.0.0"
