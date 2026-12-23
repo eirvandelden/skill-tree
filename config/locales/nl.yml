@@ -9,6 +9,9 @@ nl:
     preferences: "⚙️ Voorkeuren"
     admin: "👑 Beheer"
 
+  authorization:
+    admin_required: "Je moet beheerder zijn om deze pagina te openen"
+
   sessions:
     sign_in: "🔑 Inloggen"
     sign_out: "👋 Uitloggen"

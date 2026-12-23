@@ -9,6 +9,9 @@ en:
     preferences: "⚙️ Preferences"
     admin: "👑 Admin"
 
+  authorization:
+    admin_required: "You must be an admin to access this page"
+
   sessions:
     sign_in: "🔑 Sign in"
     sign_out: "👋 Sign out"
