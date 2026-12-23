@@ -18,6 +18,6 @@ class PassagesController < ApplicationController
   private
 
   def set_passage
-    @passage = Passage.approved.find(params[:id])
+    @passage = Passage.find_readable(Current.user, params[:id])
   end
 end

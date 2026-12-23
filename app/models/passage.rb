@@ -25,12 +25,28 @@ class Passage < ApplicationRecord
     topic ? scope.where(references: { topic_id: topic.id }) : scope
   end
 
+  # The approved passage a user may open: an eligible one, or the counterpart of one (any level).
+  # Administrators may open any approved passage. Raises RecordNotFound otherwise.
+  #: (User, untyped) -> Passage
+  def self.find_readable(user, id)
+    passage = approved.find(id)
+    return passage if user.admin? || passage.readable_by?(user)
+
+    raise ActiveRecord::RecordNotFound, "Couldn't find Passage with 'id'=#{id}"
+  end
+
   # A random unread eligible passage, else another eligible one, else nil.
   #: (User, Topic, ?except: Passage?) -> Passage?
   def self.next_for(user, topic, except: nil)
     scope = eligible_for(user, topic)
     scope = scope.where.not(id: except.id) if except
     scope.order(Arel.sql("#{unread_first(user)}, RANDOM()")).first
+  end
+
+  #: (User) -> bool
+  def readable_by?(user)
+    eligible = Passage.eligible_for(user)
+    [ self, counterpart ].compact.any? { |passage| eligible.exists?(passage.id) }
   end
 
   #: (User) -> void
