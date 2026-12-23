@@ -24,6 +24,17 @@ class PassageTest < ActiveSupport::TestCase
     assert_equal [ passages(:pizza_nl_one) ], Passage.eligible_for(@kid, @pizza).to_a
   end
 
+  test "a counterpart approved after the kid hid the text stays hidden" do
+    nl = approved_capybara(references(:capybara_nl), "nl")
+    nl.hide_for(@kid)
+    references(:capybara_nl).update!(counterpart: references(:capybara_en))
+    english = approved_capybara(references(:capybara_en), "en")
+    @kid.update!(reading_language: "en", level: 8)
+
+    assert_not_includes Passage.eligible_for(@kid), english
+    assert_not english.readable_by?(@kid)
+  end
+
   test "eligible_for returns only approved passages at or below the level" do
     eligible = Passage.eligible_for(@kid, @pizza)
 
@@ -135,5 +146,12 @@ class PassageTest < ActiveSupport::TestCase
     callback = ->(*, payload) { queries << payload[:sql] if payload[:sql].match?(/FROM "passages"/) }
     ActiveSupport::Notifications.subscribed(callback, "sql.active_record", &block)
     queries.size
+  end
+
+  def approved_capybara(reference, language)
+    reference.passages.create!(
+      position: 1, title: "Capybara", body: "Capybara #{language}.", status: "approved", level: 1,
+      source_url: "https://#{language}.wikipedia.org/wiki/Capybara"
+    )
   end
 end

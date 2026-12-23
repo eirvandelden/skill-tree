@@ -1,5 +1,7 @@
 class Passage < ApplicationRecord
   STATUSES = %w[draft approved rejected].freeze
+  MIRROR_JOIN = 'INNER JOIN passages mirror ON mirror.reference_id = "references".counterpart_id ' \
+                "AND mirror.position = passages.position".freeze
 
   belongs_to :reference
   has_many :readings, dependent: :destroy
@@ -15,13 +17,15 @@ class Passage < ApplicationRecord
   # Only approved passages ever reach a kid.
   scope :approved, -> { where(status: "approved") }
 
-  # Approved passages in the kid's reading language, within their level, not hidden by them.
+  # Approved passages in the kid's reading language, within their level, not hidden by them
+  # (and whose counterpart is not hidden by them either).
   #: (User, ?Topic?) -> ActiveRecord::Relation
   def self.eligible_for(user, topic = nil)
     scope = approved.joins(reference: :source)
       .where(sources: { language: user.reading_language })
       .where(level: ..user.level)
       .where.not(id: Hiding.where(user_id: user.id).select(:passage_id))
+      .where.not(id: with_hidden_counterpart(user).select("passages.id"))
     topic ? scope.where(references: { topic_id: topic.id }) : scope
   end
 
@@ -33,6 +37,13 @@ class Passage < ApplicationRecord
     return passage if user.admin? || passage.readable_by?(user)
 
     raise ActiveRecord::RecordNotFound, "Couldn't find Passage with 'id'=#{id}"
+  end
+
+  # Passages whose counterpart the user hid, also when it was approved after the hiding.
+  #: (User) -> ActiveRecord::Relation
+  def self.with_hidden_counterpart(user)
+    joins(:reference).joins(MIRROR_JOIN)
+      .where("mirror.id IN (?)", Hiding.where(user_id: user.id).select(:passage_id))
   end
 
   # A random unread eligible passage, else another eligible one, else nil.
