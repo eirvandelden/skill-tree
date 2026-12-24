@@ -10,7 +10,7 @@ class AdminAccessTest < ActionDispatch::IntegrationTest
 
       assert_redirected_to root_path, path
     end
-    patch approve_admin_passage_path(passages(:pizza_nl_draft)), params: { passage: { level: 1 } }
+    post admin_passage_approval_path(passages(:pizza_nl_draft)), params: { passage: { level: 1 } }
 
     assert_redirected_to root_path
     assert_equal "draft", passages(:pizza_nl_draft).reload.status

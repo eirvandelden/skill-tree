@@ -12,7 +12,7 @@ class AdminPassagesTest < ActionDispatch::IntegrationTest
     get admin_passages_path
 
     assert_select "p", text: draft.body
-    patch approve_admin_passage_path(draft), params: { passage: { level: 2 } }
+    post admin_passage_approval_path(draft), params: { passage: { level: 2 } }
 
     assert_includes Passage.eligible_for(users(:kid), topics(:pizza)), draft.reload
   end
@@ -21,7 +21,7 @@ class AdminPassagesTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:admin))
 
     [ 0, 9 ].each do |level|
-      patch approve_admin_passage_path(passages(:pizza_nl_draft)), params: { passage: { level: level } }
+      post admin_passage_approval_path(passages(:pizza_nl_draft)), params: { passage: { level: level } }
 
       assert_redirected_to admin_passages_path
       assert_not_empty flash[:alert]
@@ -31,7 +31,7 @@ class AdminPassagesTest < ActionDispatch::IntegrationTest
 
   test "rejecting hides a passage" do
     sign_in_as(users(:admin))
-    patch reject_admin_passage_path(passages(:pizza_nl_draft))
+    post admin_passage_rejection_path(passages(:pizza_nl_draft))
 
     assert_equal "rejected", passages(:pizza_nl_draft).reload.status
   end

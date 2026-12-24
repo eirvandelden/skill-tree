@@ -4,20 +4,17 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#index"
     resources :users do
-      resource :hidings, only: :destroy
+      resource :hiding, only: :destroy, controller: "hidings"
     end
     resources :references, only: :index do
-      member { post :import }
+      resource :import, only: :create, controller: "references/imports"
     end
     resources :passages, only: :index do
-      member do
-        patch :approve
-        patch :reject
-      end
+      resource :approval, only: :create, controller: "passages/approvals"
+      resource :rejection, only: :create, controller: "passages/rejections"
     end
     resources :readings, only: :index
     resources :hidings, only: :index
-    resources :dashboard, only: [ :index ]
   end
 
   root "home#index"
@@ -26,7 +23,7 @@ Rails.application.routes.draw do
   resources :exercises, only: :show
   resources :topics, only: :show
   resources :passages, only: :show do
-    member { get :next }
+    resource :successor, only: :show, controller: "passages/successors"
     resources :readings, only: :create
     resource :hiding, only: :create, controller: "hidings"
   end

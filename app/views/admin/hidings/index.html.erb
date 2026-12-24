@@ -12,6 +12,6 @@
         <li><%= hiding.passage.title %> (<%= hiding.passage.position %>)</li>
       <% end %>
     </ul>
-    <%= button_to t(".restore"), admin_user_hidings_path(kid), method: :delete %>
+    <%= button_to t(".restore"), admin_user_hiding_path(kid), method: :delete %>
   </section>
 <% end %>

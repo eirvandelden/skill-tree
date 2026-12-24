@@ -7,7 +7,7 @@ class AdminHidingsTest < ActionDispatch::IntegrationTest
     get admin_hidings_path
 
     assert_select "h2", text: users(:kid).name
-    delete admin_user_hidings_path(users(:kid))
+    delete admin_user_hiding_path(users(:kid))
 
     assert_empty users(:kid).hidings.reload
     assert_includes Passage.eligible_for(users(:kid), topics(:pizza)), passages(:pizza_nl_one)

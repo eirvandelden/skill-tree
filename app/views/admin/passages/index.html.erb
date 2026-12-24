@@ -11,11 +11,11 @@
     <h2><%= passage.topic.emoji %> <%= passage.title %> (<%= passage.language %>, <%= passage.position %>)</h2>
     <p><%= passage.body %></p>
     <p><%= t(".level", level: passage.level) %> <%= passage.avi_label %></p>
-    <%= form_with url: approve_admin_passage_path(passage), method: :patch, scope: :passage do |form| %>
+    <%= form_with url: admin_passage_approval_path(passage), method: :post, scope: :passage do |form| %>
       <%= form.label :level, t(".level_label") %>
       <%= form.select :level, Passage::Level::RANGE.to_a, selected: passage.level %>
       <%= form.submit t(".approve") %>
     <% end %>
-    <%= button_to t(".reject"), reject_admin_passage_path(passage), method: :patch %>
+    <%= button_to t(".reject"), admin_passage_rejection_path(passage) %>
   </article>
 <% end %>

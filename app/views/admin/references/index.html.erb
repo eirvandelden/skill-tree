@@ -22,7 +22,7 @@
             <strong role="alert"><%= reference.import_error %></strong>
           <% end %>
         </td>
-        <td><%= button_to t(".import"), import_admin_reference_path(reference) %></td>
+        <td><%= button_to t(".import"), admin_reference_import_path(reference) %></td>
       </tr>
     <% end %>
   </tbody>

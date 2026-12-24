@@ -9,13 +9,13 @@ class KidFlowTest < ActionDispatch::IntegrationTest
   test "kid walks from the start screen to the topic tiles" do
     get root_path
 
-    assert_select "a.tile", text: "📖 Lezen"
+    assert_select "main nav a", text: "📖 Lezen"
     get activity_path("reading")
 
-    assert_select "a.tile", text: "📄 Tekst lezen"
+    assert_select "main nav a", text: "📄 Tekst lezen"
     get exercise_path("text")
 
-    assert_select "a.tile", text: "🍕 Pizza's"
+    assert_select "main nav a", text: "🍕 Pizza's"
   end
 
   test "unknown activity and exercise return not found" do
@@ -40,7 +40,7 @@ class KidFlowTest < ActionDispatch::IntegrationTest
 
   test "next shows another passage without recording a reading" do
     assert_no_difference "Reading.count" do
-      get next_passage_path(passages(:pizza_nl_one))
+      get passage_successor_path(passages(:pizza_nl_one))
     end
 
     assert_redirected_to passage_path(passages(:pizza_nl_two))
@@ -72,7 +72,7 @@ class KidFlowTest < ActionDispatch::IntegrationTest
   test "topic without eligible passages shows no tile" do
     get exercise_path("text")
 
-    assert_select "a.tile", text: /Capibara|Minecraft/, count: 0
+    assert_select "main nav a", text: /Capibara|Minecraft/, count: 0
   end
 
   test "no topics shows nog geen onderwerpen" do
@@ -121,7 +121,7 @@ class KidFlowTest < ActionDispatch::IntegrationTest
 
     assert_select "a[href=?]", passages(:pizza_nl_one).source_url
     assert_select "a[href*='creativecommons.org/licenses/by-sa/4.0']", text: "CC BY-SA 4.0"
-    assert_select "p.reading-source", text: /uittreksel/
+    assert_select "article footer small", text: /uittreksel/
   end
 
   test "a draft passage is not shown" do

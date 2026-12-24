@@ -11,7 +11,7 @@ class AccessibilityTest < ActionDispatch::IntegrationTest
     assert_not users(:kid).reload.dyslexia_font?
     follow_redirect!
 
-    assert_select "body.dyslexic", count: 0
+    assert_select "body[data-font=dyslexic]", count: 0
 
     patch accessibility_path, params: { user: { dyslexia_font: "true" } }
 

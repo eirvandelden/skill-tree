@@ -44,7 +44,7 @@ class PassageAccessTest < ActionDispatch::IntegrationTest
   test "next, reading and hiding refuse a passage the kid may not read" do
     passage = passages(:pizza_nl_hard)
 
-    get next_passage_path(passage)
+    get passage_successor_path(passage)
 
     assert_response :not_found
     assert_no_difference "Reading.count" do

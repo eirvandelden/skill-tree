@@ -6,7 +6,7 @@ class AdminReferencesTest < ActionDispatch::IntegrationTest
   setup { sign_in_as(users(:admin)) }
 
   test "admin starts an import" do
-    assert_enqueued_with(job: ImportReferenceJob) { post import_admin_reference_path(references(:capybara_nl)) }
+    assert_enqueued_with(job: ImportReferenceJob) { post admin_reference_import_path(references(:capybara_nl)) }
   end
 
   test "admin sees the import error" do

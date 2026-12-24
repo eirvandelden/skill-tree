@@ -59,8 +59,9 @@ en:
         status: "Status"
         actions: "Actions"
         import: "Import"
-      import:
-        started: "Import started"
+      imports:
+        create:
+          started: "Import started"
     passages:
       index:
         title: "📝 Texts"
@@ -72,10 +73,12 @@ en:
           draft: "Draft"
           approved: "Approved"
           rejected: "Rejected"
-      approve:
-        success: "Saved"
-      reject:
-        success: "Saved"
+      approvals:
+        create:
+          success: "Saved"
+      rejections:
+        create:
+          success: "Saved"
     readings:
       index:
         title: "📖 Readings"

@@ -13,13 +13,13 @@ class FontTest < ActionDispatch::IntegrationTest
     sign_in_as(users(:kid))
     get root_path
 
-    assert_select "body.dyslexic"
+    assert_select "body[data-font=dyslexic]"
   end
 
   test "user with the setting off gets the default font" do
     sign_in_as(users(:other_kid))
     get root_path
 
-    assert_select "body.dyslexic", count: 0
+    assert_select "body[data-font=dyslexic]", count: 0
   end
 end

@@ -59,8 +59,9 @@ nl:
         status: "Status"
         actions: "Acties"
         import: "Importeren"
-      import:
-        started: "Import gestart"
+      imports:
+        create:
+          started: "Import gestart"
     passages:
       index:
         title: "📝 Teksten"
@@ -72,10 +73,12 @@ nl:
           draft: "Concept"
           approved: "Goedgekeurd"
           rejected: "Afgekeurd"
-      approve:
-        success: "Opgeslagen"
-      reject:
-        success: "Opgeslagen"
+      approvals:
+        create:
+          success: "Opgeslagen"
+      rejections:
+        create:
+          success: "Opgeslagen"
     readings:
       index:
         title: "📖 Gelezen teksten"
