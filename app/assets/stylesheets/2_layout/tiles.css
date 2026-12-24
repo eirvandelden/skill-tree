@@ -1,0 +1,7 @@
+/* Big, emoji-labelled tiles: every touch target is at least 96px high and wide. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}

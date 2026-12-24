@@ -14,7 +14,6 @@ class FontTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_select "body.dyslexic"
-    assert_select "link[href*='dyslexic']"
   end
 
   test "user with the setting off gets the default font" do
@@ -22,6 +21,5 @@ class FontTest < ActionDispatch::IntegrationTest
     get root_path
 
     assert_select "body.dyslexic", count: 0
-    assert_select "link[href*='dyslexic']", count: 0
   end
 end

@@ -7,13 +7,14 @@
  */
 @import url("mvpa/mvpa.css");
 
-/* This app's brand accent, referenced by appkit's login page styling */
-@import url("themes/brand.css");
-
 /* appkit's login layout styling */
 @import url("appkit/login.css");
 
-@import url("skill_tree.css");
+/* This app's styles, in SMACSS order */
+@import url("1_base/index.css");
+@import url("2_layout/index.css");
+@import url("3_modules/index.css");
+@import url("4_themes/index.css");
 
 /*
  * Add your local CSS customizations below
