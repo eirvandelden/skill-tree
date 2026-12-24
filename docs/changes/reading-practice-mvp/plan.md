@@ -280,6 +280,24 @@ Etienne agreed this addendum in chat on 2026-12-24. It adds three things to the 
 
 Proof: `bin/rails test:system` and `bin/rails test` are green, `bundle exec rubocop` is clean, and CI on the pull request is green. Check: `find app/assets/stylesheets -type f` lists only SMACSS folders and `application.css`.
 
+## Amendment 2 2026-12-24
+
+Etienne agreed this addendum in chat on 2026-12-24, on the same branch and pull request. It makes the app pure CRUD, drops empty helpers and makes the app classless like mvpa-css.
+
+- Routes become resources, and each new controller is a thin caller of the model method that already exists (`Passage#approve!`, `Passage#reject!`, `Reference#run_import`):
+  - `PATCH /admin/passages/:id/approve` becomes `POST /admin/passages/:passage_id/approval` (`Admin::Passages::ApprovalsController#create`).
+  - `PATCH /admin/passages/:id/reject` becomes `POST /admin/passages/:passage_id/rejection` (`Admin::Passages::RejectionsController#create`).
+  - `POST /admin/references/:id/import` becomes `POST /admin/references/:reference_id/import` (`Admin::References::ImportsController#create`).
+  - `GET /passages/:id/next` becomes `GET /passages/:passage_id/successor` (`Passages::SuccessorsController#show`).
+  - `resources :dashboard, only: [:index]` is removed: it repeats `root "dashboard#index"`.
+  - `resource :hidings` under admin users: read what it does first. Fix the plural only when it is wrong, and record the result in the delivery account.
+- Only `app/helpers/application_helper.rb` stays. `home_helper.rb` and `admin/users_helper.rb` are empty and nothing references them.
+- The views use no CSS classes. Tile groups are a `nav` inside `main` with plain links and buttons (`main nav a`, `main nav button`). The reading text is `article p`, its source line is `article footer small`, and its actions are a `nav` right after the `article` (`article + nav`). The font setting is `body[data-font="dyslexic"]`. The 96 px rule and the look stay the same. The selectors scope to `main`, so the header `nav` does not change.
+- Tests that select on classes (`a.tile`, `p.reading-source`, the `querySelectorAll` in the kid flow system test, `body.dyslexic` in `font_test.rb`) select on the new elements and attribute.
+- `AGENTS.md`: the font gotcha says the CSS is part of `application.css`, and the commands list stays correct.
+
+Proof: `bin/rails routes` lists no `approve`, `reject`, `next` or member `import`. `grep -rn "class[=:]" app/views` prints nothing except what appkit requires. `bin/rails test`, `bin/rails test:system`, `bundle exec rubocop`, `bin/brakeman`, `steep check` and `bin/bundler-audit check` are green, and CI on the pull request is green.
+
 ## Critique
 
 ### Round 1 (fresh Claude, opus)
