@@ -300,6 +300,16 @@ Proof: `bin/rails routes` lists no `approve`, `reject`, `next` or member `import
 
 Departures while building: `resource :hidings` was wrong, so it is now `resource :hiding` (`DELETE /admin/users/:user_id/hiding`). The admin layout sets `data-area="admin"` and the kid selectors use `body:not([data-area="admin"])`, so admin `nav` and `article` elements keep their plain look. `sig_manual/admin.rbs` declares the `Admin::Passages`, `Admin::References` and `Passages` namespaces for Steep.
 
+## Amendment 3 2026-12-24
+
+Etienne reported the doubled mailer layout in chat on 2026-12-24. This addendum fixes it and the new advisories, on the same branch and pull request.
+
+- `app/views/layouts/mailer.text.erb` has two `yield` lines and `mailer.html.erb` holds the whole document twice. The template caused it: `gsub_file path, /.*/m, text` replaces the content and then the empty match at the end. Both layouts get one `yield` and one document. A test asserts that each mailer layout renders its content once. The template is fixed on its own branch in `my-rails-template`.
+- `bin/bundler-audit check` reports `bootsnap 1.27.0` (fixed in 1.27.1) and `rdoc 8.1.0` (fixed in 8.2.0). `bundle update bootsnap rdoc` raises both. No gem is added or removed.
+- The empty-helper cause in the template and the doubled-file bug get their own plans there.
+
+Proof: the layout test fails before the fix and passes after. `bin/bundler-audit check` reports no vulnerabilities. `bin/rails test`, `bin/rails test:system`, `bundle exec rubocop`, `bin/brakeman`, `steep check` are green, `grep -rnE "<div|tag\.div|content_tag.*:div" app lib` prints nothing, and CI on the pull request is green.
+
 ## Critique
 
 ### Round 1 (fresh Claude, opus)
