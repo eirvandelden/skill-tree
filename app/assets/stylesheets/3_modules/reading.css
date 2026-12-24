@@ -1,20 +1,19 @@
-.reading-text {
+body:not([data-area="admin"]) article {
   max-inline-size: 40rem;
+}
+
+body:not([data-area="admin"]) article p {
   font-size: 1.5rem;
   line-height: 1.8;
 }
 
-.reading-actions {
+body:not([data-area="admin"]) article footer small {
+  font-size: 0.9rem;
+}
+
+body:not([data-area="admin"]) article + nav {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   margin-block: 1.5rem;
-}
-
-.reading-actions form {
-  display: contents;
-}
-
-.reading-source {
-  font-size: 0.9rem;
 }

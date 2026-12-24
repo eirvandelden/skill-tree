@@ -9,7 +9,7 @@ class KidFlowSystemTest < ApplicationSystemTestCase
 
     assert_current_path root_path
 
-    assert_selector "a.tile"
+    assert_selector "main nav a"
   end
 
   test "tiles are big touch targets with emoji" do
@@ -55,7 +55,7 @@ class KidFlowSystemTest < ApplicationSystemTestCase
 
   def tile_sizes
     page.evaluate_script(<<~JS).map { |width, height| [ width, height ] }
-      Array.from(document.querySelectorAll("a.tile, button.tile, .tile button")).map((element) => {
+      Array.from(document.querySelectorAll("main nav a, main nav button")).map((element) => {
         const box = element.getBoundingClientRect()
         return [box.width, box.height]
       })

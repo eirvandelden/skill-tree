@@ -14,7 +14,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="<%= "dyslexic" if Current.user&.dyslexia_font? %>">
+  <body <%= tag.attributes(data: { font: "dyslexic" }) if Current.user&.dyslexia_font? %>>
     <%= render "appkit/shared/skip_link" %>
     <header>
       <nav>

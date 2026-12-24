@@ -12,7 +12,7 @@
   font-display: swap;
 }
 
-body.dyslexic {
+body[data-font="dyslexic"] {
   font-family: "OpenDyslexic", sans-serif;
 }
 

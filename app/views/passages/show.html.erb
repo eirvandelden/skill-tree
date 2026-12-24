@@ -4,20 +4,21 @@
   <p><%= t(".avi", label: @passage.avi_label) %></p>
 <% end %>
 
-<article class="reading-text" lang="<%= @passage.language %>">
+<article lang="<%= @passage.language %>">
   <p><%= @passage.body %></p>
+  <footer>
+    <small>
+      <%= t(".source") %>: <%= link_to "Wikipedia", @passage.source_href %> ·
+      <%= link_to "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/" %> ·
+      <%= t(".excerpt_note") %>
+    </small>
+  </footer>
 </article>
 
-<p class="reading-source">
-  <%= t(".source") %>: <%= link_to "Wikipedia", @passage.source_href %> ·
-  <%= link_to "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/" %> ·
-  <%= t(".excerpt_note") %>
-</p>
-
-<div class="reading-actions">
+<nav>
   <%= button_to t(".done"), passage_readings_path(@passage) %>
   <% if @next %>
-    <%= button_to t(".next"), next_passage_path(@passage), method: :get %>
+    <%= button_to t(".next"), passage_successor_path(@passage), method: :get %>
   <% else %>
     <button type="button" disabled><%= t(".next") %></button>
   <% end %>
@@ -28,6 +29,6 @@
   <% else %>
     <button type="button" disabled aria-label="<%= t(".switch_language") %>"><%= flag %></button>
   <% end %>
-</div>
+</nav>
 
 <p><%= link_to t("shared.back"), exercise_path("text") %></p>

@@ -1,7 +1,5 @@
-.tile,
-.tile button,
-.reading-actions button,
-.reading-actions a {
+body:not([data-area="admin"]) main nav a,
+body:not([data-area="admin"]) main nav button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,9 +9,6 @@
   font-size: 1.5rem;
   text-align: center;
   text-decoration: none;
-  border-radius: 1rem;
-}
-
-.tile {
   border: 2px solid currentcolor;
+  border-radius: 1rem;
 }

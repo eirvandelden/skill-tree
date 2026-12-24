@@ -1,9 +1,9 @@
 <h1><%= t(".welcome") %></h1>
 
-<section class="tiles">
-  <%= link_to t(".reading"), activity_path("reading"), class: "tile" %>
-  <%= link_to t(".accessibility"), edit_accessibility_path, class: "tile" %>
+<nav>
+  <%= link_to t(".reading"), activity_path("reading") %>
+  <%= link_to t(".accessibility"), edit_accessibility_path %>
   <% if Current.user.admin? %>
-    <%= link_to t(".admin_panel"), admin_root_path, class: "tile" %>
+    <%= link_to t(".admin_panel"), admin_root_path %>
   <% end %>
-</section>
+</nav>

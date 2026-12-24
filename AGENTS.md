@@ -46,7 +46,7 @@ Use `rv` for Ruby and `bi` to install gems.
 - Tests stub the MediaWiki API with recorded JSON in `test/fixtures/files/`; no test calls the network.
 - Rails' query cache makes repeated `Passage.next_for` calls return one row inside a test; wrap such loops in `ActiveRecord::Base.uncached`.
 - Touch targets are at least 96 px. Every choice shows text and an emoji.
-- OpenDyslexic (SIL OFL) lives in `app/assets/fonts/`, loaded by `dyslexic.css` only for users whose `dyslexia_font` is on.
+- OpenDyslexic (SIL OFL) lives in `app/assets/fonts/`, loaded by `1_base/dyslexic.css` (imported by `application.css`) and applied only when `body[data-font="dyslexic"]` is set, for users whose `dyslexia_font` is on.
 - `config/deploy.yml`, the `Dockerfile` and `.github/workflows/` need Etienne's approval before a deploy. Never run `kamal deploy` without his word.
 - Locale keys for this app live in `config/locales/skill_tree.<locale>.yml`; the template keys stay in `<locale>.yml`.
 - `AGENTS.md` is a real file and `CLAUDE.md` points to it. Never link either to another repository: the template once linked `agents.md` to the dotfiles repository, and a write through that link replaced the dotfiles file.

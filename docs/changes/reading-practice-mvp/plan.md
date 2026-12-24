@@ -298,6 +298,8 @@ Etienne agreed this addendum in chat on 2026-12-24, on the same branch and pull 
 
 Proof: `bin/rails routes` lists no `approve`, `reject`, `next` or member `import`. `grep -rn "class[=:]" app/views` prints nothing except what appkit requires. `bin/rails test`, `bin/rails test:system`, `bundle exec rubocop`, `bin/brakeman`, `steep check` and `bin/bundler-audit check` are green, and CI on the pull request is green.
 
+Departures while building: `resource :hidings` was wrong, so it is now `resource :hiding` (`DELETE /admin/users/:user_id/hiding`). The admin layout sets `data-area="admin"` and the kid selectors use `body:not([data-area="admin"])`, so admin `nav` and `article` elements keep their plain look. `sig_manual/admin.rbs` declares the `Admin::Passages`, `Admin::References` and `Passages` namespaces for Steep.
+
 ## Critique
 
 ### Round 1 (fresh Claude, opus)
