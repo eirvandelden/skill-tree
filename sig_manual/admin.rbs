@@ -1,0 +1,12 @@
+# The Admin, Admin::Passages, Admin::References and Passages namespaces are directories under
+# app/controllers, not files, so they have no inline signature.
+module Admin
+  module Passages
+  end
+
+  module References
+  end
+end
+
+module Passages
+end

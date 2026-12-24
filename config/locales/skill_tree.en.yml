@@ -1,0 +1,95 @@
+en:
+  shared:
+    back: "⬅️ Back"
+  home:
+    index:
+      welcome: "👋 Hi!"
+      reading: "📖 Read"
+      accessibility: "🔤 Accessibility"
+  activities:
+    show:
+      title: "📖 Read"
+      read_text: "📄 Read a text"
+  exercises:
+    show:
+      title: "📄 Choose a topic"
+      no_topics: "No topics yet"
+  topics:
+    show:
+      no_texts: "No texts yet"
+  passages:
+    show:
+      avi: "AVI: %{label}"
+      source: "Source"
+      excerpt_note: "Shortened text (excerpt) from Wikipedia"
+      done: "✅ Done"
+      next: "➡️ Next"
+      hide: "🚫 Do not show again"
+      switch_language: "Switch language"
+  accessibilities:
+    edit:
+      title: "🔤 Accessibility"
+      font_on: "🔤 OpenDyslexic: on"
+      font_off: "🔤 OpenDyslexic: off"
+  activerecord:
+    errors:
+      models:
+        reference:
+          attributes:
+            counterpart:
+              same_language: "must be in the other language"
+              taken: "is already paired"
+  admin:
+    nav:
+      references: "📚 Sources"
+      passages: "📝 Texts"
+      readings: "📖 Readings"
+      hidings: "🚫 Hidden"
+    users:
+      form:
+        level: "Level"
+        reading_language: "Reading language"
+        dyslexia_font: "🔤 OpenDyslexic"
+    references:
+      index:
+        title: "📚 Sources"
+        topic: "Topic"
+        language: "Language"
+        page: "Page"
+        status: "Status"
+        actions: "Actions"
+        import: "Import"
+      imports:
+        create:
+          started: "Import started"
+    passages:
+      index:
+        title: "📝 Texts"
+        level: "Level %{level}"
+        level_label: "Level"
+        approve: "✅ Approve"
+        reject: "❌ Reject"
+        statuses:
+          draft: "Draft"
+          approved: "Approved"
+          rejected: "Rejected"
+      approvals:
+        create:
+          success: "Saved"
+      rejections:
+        create:
+          success: "Saved"
+    readings:
+      index:
+        title: "📖 Readings"
+        kid: "Kid"
+        passage: "Text"
+        completed_at: "Finished at"
+        archived: "Archived"
+    hidings:
+      index:
+        title: "🚫 Hidden texts"
+        none: "No hidden texts"
+        restore: "↩️ Restore"
+      destroy:
+        success: "Texts restored"

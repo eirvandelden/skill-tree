@@ -1,0 +1,34 @@
+<h1><%= @topic.emoji %> <%= @passage.title %></h1>
+
+<% if @passage.avi_label %>
+  <p><%= t(".avi", label: @passage.avi_label) %></p>
+<% end %>
+
+<article lang="<%= @passage.language %>">
+  <p><%= @passage.body %></p>
+  <footer>
+    <small>
+      <%= t(".source") %>: <%= link_to "Wikipedia", @passage.source_href %> ·
+      <%= link_to "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/" %> ·
+      <%= t(".excerpt_note") %>
+    </small>
+  </footer>
+</article>
+
+<nav>
+  <%= button_to t(".done"), passage_readings_path(@passage) %>
+  <% if @next %>
+    <%= button_to t(".next"), passage_successor_path(@passage), method: :get %>
+  <% else %>
+    <button type="button" disabled><%= t(".next") %></button>
+  <% end %>
+  <%= button_to t(".hide"), passage_hiding_path(@passage) %>
+  <% flag = @passage.language == "nl" ? "🇬🇧" : "🇳🇱" %>
+  <% if @counterpart %>
+    <%= link_to flag, passage_path(@counterpart), "aria-label": t(".switch_language") %>
+  <% else %>
+    <button type="button" disabled aria-label="<%= t(".switch_language") %>"><%= flag %></button>
+  <% end %>
+</nav>
+
+<p><%= link_to t("shared.back"), exercise_path("text") %></p>

@@ -1,0 +1,59 @@
+# Name of your application. Used to uniquely configure containers.
+service: skill_tree
+
+# Name of the container image.
+image: skill_tree
+
+# Deploy to these servers.
+servers:
+  web:
+    - 192.168.1.101
+
+# SSL is terminated outside the container, as for sticker-app.
+proxy:
+  ssl: false
+  hosts:
+    - skill-tree.vandelden.family
+  forward_headers: true
+  # Proxy connects to your container on port 3000.
+  app_port: 3000
+  healthcheck:
+    path: /up
+    interval: 2
+    timeout: 2
+
+# Credentials for your image host.
+registry:
+  server: registry.vandelden.family
+  username: root
+
+  # Always use an access token rather than a real password (pulled from .kamal/secrets).
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Configure the builder.
+builder:
+  arch: amd64
+  remote: ssh://root@192.168.1.102
+  local: false
+  context: "."
+  args:
+    RUBY_VERSION: <%= File.read('.ruby-version').strip.delete_prefix('ruby-') %>
+
+# Inject ENV variables into containers (secrets come from .kamal/secrets).
+env:
+  clear:
+    APP_NAME: SkillTree
+    # Run the Solid Queue supervisor inside the web server's Puma process.
+    SOLID_QUEUE_IN_PUMA: true
+  secret:
+    - SECRET_KEY_BASE
+
+# Persist the SQLite databases and uploads across deploys.
+volumes:
+  - "/home/app_storage/skill_tree/storage:/rails/storage"
+
+# Bridge fingerprinted assets between versions to avoid 404s during rolling deploys.
+asset_path: /rails/public/assets
+
+deploy_timeout: 20

@@ -1,0 +1,88 @@
+it:
+  locales:
+    en: "English"
+    nl: "Nederlands"
+    it: "Italiano"
+
+  nav:
+    home: "🏠 Home"
+    preferences: "⚙️ Preferenze"
+    admin: "👑 Admin"
+
+  authorization:
+    admin_required: "Devi essere un amministratore per accedere a questa pagina"
+
+  sessions:
+    sign_in: "🔑 Accedi"
+    sign_out: "👋 Esci"
+    new:
+      title: "🔐 Accedi"
+      email: "📧 Email"
+      password: "🔒 Password"
+      submit: "Accedi"
+    create:
+      success: "✅ Accesso effettuato"
+      failure: "❌ Email o password non validi"
+    destroy:
+      success: "👋 Disconnessione effettuata"
+
+  home:
+    index:
+      welcome: "👋 Benvenuto"
+      signed_in_as: "Hai effettuato l'accesso come %{email} (%{role})"
+      admin_panel: "👑 Pannello Admin"
+
+  preferences:
+    edit:
+      title: "⚙️ Preferenze"
+      language: "🌍 Lingua"
+      locale: "Lingua"
+      appearance: "🎨 Aspetto"
+      color_scheme: "Schema colori"
+      color_scheme_hint: "Sistema segue le impostazioni del dispositivo"
+      light_theme: "☀️ Tema chiaro"
+      dark_theme: "🌙 Tema scuro"
+      submit: "💾 Salva preferenze"
+    update:
+      success: "✅ Preferenze aggiornate"
+
+  admin:
+    title: "👑 Admin"
+    nav:
+      dashboard: "📊 Dashboard"
+      users: "👥 Utenti"
+      back_to_site: "← Torna al sito"
+    users:
+      index:
+        title: "👥 Gestione utenti"
+        email: "Email"
+        role: "Ruolo"
+        last_login_at: "Ultimo accesso"
+        created_at: "Creato"
+        actions: "Azioni"
+        view: "👁️ Visualizza"
+        edit: "✏️ Modifica"
+        delete: "🗑️ Elimina"
+        confirm_delete: "⚠️ Sei sicuro di voler eliminare questo utente?"
+      show:
+        title: "👤 Dettagli utente"
+        email: "📧 Email"
+        role: "🎭 Ruolo"
+        created_at: "📅 Creato"
+        active_sessions: "🔗 Sessioni attive"
+        edit: "✏️ Modifica"
+        back: "← Indietro"
+      create:
+        success: "Utente creato con successo"
+      edit:
+        title: "Modifica utente"
+        submit: "Aggiorna utente"
+      update:
+        success: "✅ Utente aggiornato"
+        cannot_demote_self: "⚠️ Non puoi cambiare il tuo ruolo"
+      destroy:
+        success: "✅ Utente eliminato"
+        cannot_delete_self: "⚠️ Non puoi eliminare te stesso"
+
+  footer:
+    copyright: "© %{year} %{app_name}"

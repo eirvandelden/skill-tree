@@ -1,0 +1,5 @@
+<h1><%= @topic.emoji %> <%= @topic.name(Current.user.reading_language) %></h1>
+
+<p><%= t(".no_texts") %></p>
+
+<p><%= link_to t("shared.back"), exercise_path("text") %></p>

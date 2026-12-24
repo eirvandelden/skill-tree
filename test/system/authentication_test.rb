@@ -1,0 +1,27 @@
+require "application_system_test_case"
+
+class AuthenticationTest < ApplicationSystemTestCase
+  setup do
+    @user = users(:user)
+  end
+
+  test "user can sign in and view dashboard" do
+    system_sign_in_as(@user)
+
+    assert_current_path root_path
+    assert_link I18n.t("home.index.reading")
+  end
+
+  test "user can sign out" do
+    system_sign_in_as(@user)
+    click_button I18n.t("sessions.sign_out")
+
+    assert_current_path new_session_path
+  end
+
+  test "user cannot access without signing in" do
+    visit edit_preferences_path
+
+    assert_current_path new_session_path
+  end
+end

@@ -1,0 +1,95 @@
+it:
+  shared:
+    back: "⬅️ Indietro"
+  home:
+    index:
+      welcome: "👋 Ciao!"
+      reading: "📖 Leggi"
+      accessibility: "🔤 Accessibilità"
+  activities:
+    show:
+      title: "📖 Leggi"
+      read_text: "📄 Leggi un testo"
+  exercises:
+    show:
+      title: "📄 Scegli un argomento"
+      no_topics: "Ancora nessun argomento"
+  topics:
+    show:
+      no_texts: "Ancora nessun testo"
+  passages:
+    show:
+      avi: "AVI: %{label}"
+      source: "Fonte"
+      excerpt_note: "Testo abbreviato (estratto) da Wikipedia"
+      done: "✅ Fatto"
+      next: "➡️ Avanti"
+      hide: "🚫 Non mostrare più"
+      switch_language: "Cambia lingua"
+  accessibilities:
+    edit:
+      title: "🔤 Accessibilità"
+      font_on: "🔤 OpenDyslexic: attivo"
+      font_off: "🔤 OpenDyslexic: spento"
+  activerecord:
+    errors:
+      models:
+        reference:
+          attributes:
+            counterpart:
+              same_language: "must be in the other language"
+              taken: "is already paired"
+  admin:
+    nav:
+      references: "📚 Fonti"
+      passages: "📝 Testi"
+      readings: "📖 Letture"
+      hidings: "🚫 Nascosti"
+    users:
+      form:
+        level: "Livello"
+        reading_language: "Lingua di lettura"
+        dyslexia_font: "🔤 OpenDyslexic"
+    references:
+      index:
+        title: "📚 Fonti"
+        topic: "Argomento"
+        language: "Lingua"
+        page: "Pagina"
+        status: "Stato"
+        actions: "Azioni"
+        import: "Importa"
+      imports:
+        create:
+          started: "Importazione avviata"
+    passages:
+      index:
+        title: "📝 Testi"
+        level: "Livello %{level}"
+        level_label: "Livello"
+        approve: "✅ Approva"
+        reject: "❌ Rifiuta"
+        statuses:
+          draft: "Bozza"
+          approved: "Approvato"
+          rejected: "Rifiutato"
+      approvals:
+        create:
+          success: "Salvato"
+      rejections:
+        create:
+          success: "Salvato"
+    readings:
+      index:
+        title: "📖 Letture"
+        kid: "Bambino"
+        passage: "Testo"
+        completed_at: "Finito il"
+        archived: "Archiviato"
+    hidings:
+      index:
+        title: "🚫 Testi nascosti"
+        none: "Nessun testo nascosto"
+        restore: "↩️ Ripristina"
+      destroy:
+        success: "Testi ripristinati"
