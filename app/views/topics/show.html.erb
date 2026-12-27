@@ -2,4 +2,6 @@
 
 <p><%= t(".no_texts") %></p>
 
-<p><%= link_to t("shared.back"), exercise_path("text") %></p>
+<nav aria-label="<%= t(".nav") %>">
+  <%= link_to t("shared.back"), exercise_path("text") %>
+</nav>

@@ -22,6 +22,20 @@ class KidFlowSystemTest < ApplicationSystemTestCase
     assert_text "🍕"
   end
 
+  test "every kid screen offers only big touch targets, back links included" do
+    [
+      root_path, activity_path("reading"), exercise_path("text"), topic_path(topics(:minecraft)),
+      passage_path(passages(:pizza_nl_one)), edit_accessibility_path
+    ].each do |path|
+      visit path
+
+      assert_selector "main a, main button"
+      tile_sizes.each do |size|
+        assert_operator size.min, :>=, MIN_TOUCH_TARGET, "#{path} has a target of #{size.min}px"
+      end
+    end
+  end
+
   test "kid reads in OpenDyslexic and can turn it off" do
     visit root_path
 
@@ -55,7 +69,7 @@ class KidFlowSystemTest < ApplicationSystemTestCase
 
   def tile_sizes
     page.evaluate_script(<<~JS).map { |width, height| [ width, height ] }
-      Array.from(document.querySelectorAll("main nav a, main nav button")).map((element) => {
+      Array.from(document.querySelectorAll("main a:not(article a), main button")).map((element) => {
         const box = element.getBoundingClientRect()
         return [box.width, box.height]
       })

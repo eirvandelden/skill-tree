@@ -8,17 +8,21 @@ nl:
       accessibility: "🔤 Toegankelijkheid"
   activities:
     show:
+      nav: "Keuzes"
       title: "📖 Lezen"
       read_text: "📄 Tekst lezen"
   exercises:
     show:
+      nav: "Onderwerpen"
       title: "📄 Kies een onderwerp"
       no_topics: "Nog geen onderwerpen"
   topics:
     show:
+      nav: "Terug"
       no_texts: "Nog geen teksten"
   passages:
     show:
+      nav: "Leesacties"
       avi: "AVI: %{label}"
       source: "Bron"
       excerpt_note: "Ingekorte tekst (uittreksel) van Wikipedia"
@@ -28,6 +32,7 @@ nl:
       switch_language: "Wissel van taal"
   accessibilities:
     edit:
+      nav: "Instellingen"
       title: "🔤 Toegankelijkheid"
       font_on: "🔤 OpenDyslexic: aan"
       font_off: "🔤 OpenDyslexic: uit"

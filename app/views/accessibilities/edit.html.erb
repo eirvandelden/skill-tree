@@ -1,9 +1,8 @@
 <h1><%= t(".title") %></h1>
 
-<nav>
+<nav aria-label="<%= t(".nav") %>">
   <%= button_to t(@user.dyslexia_font? ? ".font_on" : ".font_off"), accessibility_path,
         method: :patch, params: { user: { dyslexia_font: !@user.dyslexia_font? } },
         "aria-pressed": @user.dyslexia_font? %>
+  <%= link_to t("shared.back"), root_path %>
 </nav>
-
-<p><%= link_to t("shared.back"), root_path %></p>

@@ -8,17 +8,21 @@ it:
       accessibility: "🔤 Accessibilità"
   activities:
     show:
+      nav: "Scelte"
       title: "📖 Leggi"
       read_text: "📄 Leggi un testo"
   exercises:
     show:
+      nav: "Argomenti"
       title: "📄 Scegli un argomento"
       no_topics: "Ancora nessun argomento"
   topics:
     show:
+      nav: "Indietro"
       no_texts: "Ancora nessun testo"
   passages:
     show:
+      nav: "Azioni di lettura"
       avi: "AVI: %{label}"
       source: "Fonte"
       excerpt_note: "Testo abbreviato (estratto) da Wikipedia"
@@ -28,6 +32,7 @@ it:
       switch_language: "Cambia lingua"
   accessibilities:
     edit:
+      nav: "Impostazioni"
       title: "🔤 Accessibilità"
       font_on: "🔤 OpenDyslexic: attivo"
       font_off: "🔤 OpenDyslexic: spento"

@@ -15,7 +15,7 @@
   </footer>
 </article>
 
-<nav>
+<nav aria-label="<%= t(".nav") %>">
   <%= button_to t(".done"), passage_readings_path(@passage) %>
   <% if @next %>
     <%= button_to t(".next"), passage_successor_path(@passage), method: :get %>
@@ -29,6 +29,5 @@
   <% else %>
     <button type="button" disabled aria-label="<%= t(".switch_language") %>"><%= flag %></button>
   <% end %>
+  <%= link_to t("shared.back"), exercise_path("text") %>
 </nav>
-
-<p><%= link_to t("shared.back"), exercise_path("text") %></p>
