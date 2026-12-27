@@ -70,13 +70,10 @@ gem "mvpa-css", github: "eirvandelden/mvpa.css", tag: "7.0.0"
 gem "appkit", github: "eirvandelden/appkit", tag: "7.0.0"
 
 group :development, :test do
-  gem "bundler-audit", require: false
   gem "rubocop-capybara", require: false
   gem "i18n-tasks"
   gem "faker"
   gem "dotenv-rails"
-  gem "capybara"
-  gem "selenium-webdriver"
 end
 
 group :development do
