@@ -1,0 +1,8 @@
+class Admin::DashboardController < Admin::BaseController
+  #: () -> void
+  def index
+    @users = User.all.order(last_login_at: :desc).limit(10)
+    @total_users = User.count
+    @admin_users = User.admin.count
+  end
+end

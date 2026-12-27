@@ -1,0 +1,5 @@
+inherit_gem:
+  rubocop-eirvandelden:
+    - config/default.yml
+    - config/rails.yml
+    - config/capybara.yml

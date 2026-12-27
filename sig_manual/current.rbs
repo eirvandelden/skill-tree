@@ -1,0 +1,7 @@
+class Current < ActiveSupport::CurrentAttributes
+  # Set by Appkit::Authentication before any action that needs it.
+  def self.user: () -> User
+  def self.user=: (User?) -> User?
+  def self.session: () -> Session?
+  def self.session=: (Session?) -> Session?
+end

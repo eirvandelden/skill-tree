@@ -1,0 +1,3 @@
+# Controller concern: it relies on ActionController::Base (redirect_to, root_path).
+module Authorization : ActionController::Base
+end

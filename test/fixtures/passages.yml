@@ -1,0 +1,62 @@
+pizza_nl_one:
+  reference: pizza_nl
+  position: 1
+  title: Pizza
+  body: "Een pizza is een rond brood met saus en kaas. Veel mensen eten pizza."
+  source_url: https://nl.wikipedia.org/wiki/Pizza
+  level: 2
+  status: approved
+
+pizza_nl_two:
+  reference: pizza_nl
+  position: 2
+  title: Pizza
+  body: "De pizza komt uit Napels. Daar maakt men hem in een houtoven."
+  source_url: https://nl.wikipedia.org/wiki/Pizza
+  level: 3
+  status: approved
+
+pizza_nl_hard:
+  reference: pizza_nl
+  position: 3
+  title: Pizza
+  body: "De Napolitaanse pizza is erkend als immaterieel cultureel erfgoed."
+  source_url: https://nl.wikipedia.org/wiki/Pizza
+  level: 7
+  status: approved
+
+pizza_nl_draft:
+  reference: pizza_nl
+  position: 4
+  title: Pizza
+  body: "Dit is nog een concept."
+  source_url: https://nl.wikipedia.org/wiki/Pizza
+  level: 2
+  status: draft
+
+pizza_nl_rejected:
+  reference: pizza_nl
+  position: 5
+  title: Pizza
+  body: "Deze tekst is afgekeurd."
+  source_url: https://nl.wikipedia.org/wiki/Pizza
+  level: 2
+  status: rejected
+
+pizza_en_one:
+  reference: pizza_en
+  position: 1
+  title: Pizza
+  body: "Pizza is a round bread with sauce and cheese. Many people eat pizza."
+  source_url: https://en.wikipedia.org/wiki/Pizza
+  level: 6
+  status: approved
+
+pizza_en_two:
+  reference: pizza_en
+  position: 2
+  title: Pizza
+  body: "Pizza comes from Naples."
+  source_url: https://en.wikipedia.org/wiki/Pizza
+  level: 4
+  status: draft

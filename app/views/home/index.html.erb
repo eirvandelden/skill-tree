@@ -1,0 +1,9 @@
+<h1><%= t(".welcome") %></h1>
+
+<nav>
+  <%= link_to t(".reading"), activity_path("reading") %>
+  <%= link_to t(".accessibility"), edit_accessibility_path %>
+  <% if Current.user.admin? %>
+    <%= link_to t(".admin_panel"), admin_root_path %>
+  <% end %>
+</nav>

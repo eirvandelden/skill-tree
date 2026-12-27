@@ -1,0 +1,17 @@
+pizza:
+  name_nl: "Pizza's"
+  name_en: "Pizzas"
+  emoji: "🍕"
+  position: 1
+
+capybara:
+  name_nl: "Capibara's"
+  name_en: "Capybaras"
+  emoji: "🦫"
+  position: 2
+
+minecraft:
+  name_nl: "Minecraft"
+  name_en: "Minecraft"
+  emoji: "⛏️"
+  position: 3

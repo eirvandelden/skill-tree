@@ -1,0 +1,17 @@
+<h1><%= t(".title") %></h1>
+
+<% if @kids.empty? %>
+  <p><%= t(".none") %></p>
+<% end %>
+
+<% @kids.each do |kid| %>
+  <section>
+    <h2><%= kid.name %></h2>
+    <ul>
+      <% kid.hidings.each do |hiding| %>
+        <li><%= hiding.passage.title %> (<%= hiding.passage.position %>)</li>
+      <% end %>
+    </ul>
+    <%= button_to t(".restore"), admin_user_hiding_path(kid), method: :delete %>
+  </section>
+<% end %>

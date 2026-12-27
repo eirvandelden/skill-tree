@@ -1,0 +1,12 @@
+<h1><%= t(".title") %></h1>
+
+<% if @topics.none? %>
+  <p><%= t(".no_topics") %></p>
+<% end %>
+
+<nav aria-label="<%= t(".nav") %>">
+  <% @topics.each do |topic| %>
+    <%= link_to "#{topic.emoji} #{topic.name(Current.user.reading_language)}", topic_path(topic) %>
+  <% end %>
+  <%= link_to t("shared.back"), activity_path("reading") %>
+</nav>

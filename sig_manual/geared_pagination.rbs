@@ -1,0 +1,5 @@
+# geared_pagination ships no signatures.
+module GearedPagination
+  module Controller
+  end
+end

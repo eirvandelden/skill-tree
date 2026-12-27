@@ -1,0 +1,23 @@
+pizza_nl:
+  topic: pizza
+  source: wikipedia_nl
+  counterpart: pizza_en
+  page_title: Pizza
+  import_status: done
+
+pizza_en:
+  topic: pizza
+  source: wikipedia_en
+  counterpart: pizza_nl
+  page_title: Pizza
+  import_status: done
+
+capybara_nl:
+  topic: capybara
+  source: wikipedia_nl
+  page_title: Capibara
+
+capybara_en:
+  topic: capybara
+  source: wikipedia_en
+  page_title: Capybara
