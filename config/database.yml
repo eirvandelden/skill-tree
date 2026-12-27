@@ -30,8 +30,10 @@ development:
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 #
-# Tests run multi-threaded (see test/test_helper.rb), so many threads share
-# this one file through a single connection pool. Timeouts are raised and
+# Tests run in parallel processes (see test/test_helper.rb), and each process
+# uses its own file, test.sqlite3_<n>. The system tests are below the parallel
+# threshold and use test.sqlite3. Two test commands at once in one checkout
+# share those files and fail with lock errors. Timeouts are raised and
 # durability is relaxed (synchronous: OFF, no WAL auto-checkpointing)
 # since a test run doesn't need to survive a crash, it needs to not
 # spuriously fail with lock errors under load.

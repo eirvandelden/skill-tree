@@ -43,7 +43,7 @@ Use `rv` for Ruby and `bi` to install gems.
 
 ## Gotchas
 
-- Run one test process per worktree. Two runs at once share `storage/db/test*.sqlite3` and fail at random with `SQLite3::BusyException: database is locked` in `POST /session`: one run alone passed 12 of 12 times, two at once failed 10 of 10. A second agent that reviews the branch counts as a second run.
+- Run one test command at a time per worktree. Two commands at once share `storage/db/test.sqlite3*` and fail at random with `SQLite3::BusyException: database is locked` in `POST /session`: one run alone passed 12 of 12 times, two at once failed 10 of 10. A second agent that reviews the branch counts as a second run.
 - Tests stub the MediaWiki API with recorded JSON in `test/fixtures/files/`; no test calls the network.
 - Rails' query cache makes repeated `Passage.next_for` calls return one row inside a test; wrap such loops in `ActiveRecord::Base.uncached`.
 - Touch targets are at least 96 px. Every choice shows text and an emoji.
